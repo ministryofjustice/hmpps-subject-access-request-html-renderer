@@ -70,7 +70,9 @@ class TemplateRenderConfig(
     templateDataFetcherFacade = templateDataFetcherFacade,
     objectMapper = objectMapper,
     inlineAttachmentRenderer = inlineAttachmentRenderer,
-  )
+  ).also {
+    log.info("configured TemplateHelpers with inlineAttachmentRenderer: {}", inlineAttachmentRenderer::class.simpleName)
+  }
 
   @Bean
   fun fileBasedTemplateRenderService(

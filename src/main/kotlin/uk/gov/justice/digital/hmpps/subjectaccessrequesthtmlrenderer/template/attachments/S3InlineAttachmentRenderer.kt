@@ -18,7 +18,7 @@ import uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.documentsto
 import java.util.UUID
 
 class S3InlineAttachmentRenderer(
-  @Qualifier("CachedTemplateDataFetcherFacadeImpl") private val templateDataFetcherFacade: TemplateDataFetcherFacade,
+  private val templateDataFetcherFacade: TemplateDataFetcherFacade,
   private val objectMapper: ObjectMapper,
   private val documentStore: DocumentStore,
   private val inlineAttachmentFileService: InlineAttachmentFileService,
