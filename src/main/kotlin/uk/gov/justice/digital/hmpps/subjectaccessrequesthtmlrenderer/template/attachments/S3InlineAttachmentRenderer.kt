@@ -5,7 +5,6 @@ import com.github.jknack.handlebars.Options
 import kotlinx.coroutines.runBlocking
 import org.apache.tika.mime.MimeTypes
 import org.slf4j.LoggerFactory
-import org.springframework.beans.factory.annotation.Qualifier
 import org.springframework.http.MediaType
 import org.springframework.stereotype.Service
 import uk.gov.justice.digital.hmpps.subjectaccessrequest.exception.SubjectAccessRequestTemplatingException
@@ -15,7 +14,7 @@ import uk.gov.justice.digital.hmpps.subjectaccessrequest.templates.TemplateDataF
 import uk.gov.justice.digital.hmpps.subjectaccessrequest.templates.TemplateHelpers.Companion.NO_DATA_HELD
 import uk.gov.justice.digital.hmpps.subjectaccessrequest.templates.attachments.InlineAttachmentRenderer
 import uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.documentstore.DocumentStore
-import java.util.UUID
+import java.util.*
 
 class S3InlineAttachmentRenderer(
   private val templateDataFetcherFacade: TemplateDataFetcherFacade,
