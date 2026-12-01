@@ -108,7 +108,7 @@ class InlineAttachmentFileService {
       serviceName = renderRequestInfo.serviceName,
       filename = filename,
       contentType = attachmentInfo.contentType,
-      filesize = attachmentInfo.filesize?.toLong() ?: 0L,
+      filesize = attachmentData.size.toLong(),
       data = attachmentData,
     )
   }
