@@ -31,7 +31,7 @@ class TemplateRenderConfig(
   @ConditionalOnProperty(
     prefix = "inline-attachment-renderer",
     name = ["use"],
-    havingValue = "s3-renderer",
+    havingValue = "s3",
     matchIfMissing = false,
   )
   fun s3InlineAttachmentRenderer(
@@ -71,7 +71,7 @@ class TemplateRenderConfig(
     objectMapper = objectMapper,
     inlineAttachmentRenderer = inlineAttachmentRenderer,
   ).also {
-    log.info("configured TemplateHelpers with inlineAttachmentRenderer: {}", inlineAttachmentRenderer::class.simpleName)
+    log.info("configure inlineAttachmentRenderer: {}", it::class.simpleName)
   }
 
   @Bean

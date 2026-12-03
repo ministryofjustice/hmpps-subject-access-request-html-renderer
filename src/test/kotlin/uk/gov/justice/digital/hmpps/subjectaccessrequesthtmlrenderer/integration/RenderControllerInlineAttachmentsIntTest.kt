@@ -46,7 +46,7 @@ import java.util.*
 @DirtiesContext()
 @TestPropertySource(
   properties = [
-    "inline-attachment-renderer.use=s3-renderer",
+    "inline-attachment-renderer.use=s3",
   ],
 )
 class RenderControllerInlineAttachmentsIntTest : IntegrationTestBase() {
