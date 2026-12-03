@@ -71,7 +71,7 @@ class TemplateRenderConfig(
     objectMapper = objectMapper,
     inlineAttachmentRenderer = inlineAttachmentRenderer,
   ).also {
-    log.info("configured inlineAttachmentRenderer: {}", it::class.simpleName)
+    log.info("configured inlineAttachmentRenderer: {}", inlineAttachmentRenderer::class.simpleName)
   }
 
   @Bean
