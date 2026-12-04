@@ -59,7 +59,7 @@ class InternalServiceSlackAlertServiceTest {
           matchingJsonPath(
             "$.text",
             equalTo(
-              "Subject Access Request: Internal Service Call Failed\nEnvironment: test\nSource: hmpps-subject-access-request-html-renderer\n" +
+              "Subject Access Request: Internal Service Call Failed\nCall to SAR API failed: notify\nEnvironment: test\nSource: hmpps-subject-access-request-html-renderer\n" +
                 "Destination: SAR API\nOperation: notify\nSAR ID: $requestId\nService: test-service\n" +
                 "Please investigate the service logs.",
             ),
