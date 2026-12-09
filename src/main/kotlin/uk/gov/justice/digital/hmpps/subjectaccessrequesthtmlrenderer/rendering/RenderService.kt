@@ -1,5 +1,6 @@
 package uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.rendering
 
+import com.fasterxml.jackson.databind.ObjectMapper
 import com.microsoft.applicationinsights.TelemetryClient
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -40,6 +41,7 @@ class RenderService(
   private val telemetryClient: TelemetryClient,
   private val serviceCallFailureNotificationService: ServiceCallFailureNotificationService,
   private val renderWorkspaceService: RenderWorkspaceService,
+  private val objectMapper: ObjectMapper,
 ) {
 
   companion object {
@@ -147,7 +149,11 @@ class RenderService(
     renderRequest: RenderRequest,
   ): ServiceData = when (response.statusCode.value()) {
     HttpStatus.OK.value() -> {
-      telemetryClient.renderEvent(SERVICE_DATA_RETURNED, renderRequest)
+      telemetryClient.renderEvent(
+        SERVICE_DATA_RETURNED,
+        renderRequest,
+        "responseSizeBytes" to responseSizeBytes(response),
+      )
       response.body.also {
         log.info(
           "received response body, id: {}, service: {}",
@@ -184,6 +190,22 @@ class RenderService(
         "serviceUrl" to renderRequest.serviceConfiguration.url,
       ),
     )
+  }
+
+  /**
+   * Uses the Content-Length header when present, otherwise (e.g. chunked responses) falls back to the size of the
+   * re-serialised body, which approximates the JSON returned by the service.
+   */
+  private fun responseSizeBytes(response: ResponseEntity<ServiceData>): String {
+    val contentLength = response.headers.contentLength
+    if (contentLength >= 0) return contentLength.toString()
+
+    return try {
+      response.body?.let { objectMapper.writeValueAsBytes(it).size.toString() } ?: "0"
+    } catch (e: Exception) {
+      log.warn("unable to determine service response size", e)
+      "unknown"
+    }
   }
 
   private suspend fun storeRenderedHtml(
