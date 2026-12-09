@@ -152,7 +152,7 @@ class RenderService(
       telemetryClient.renderEvent(
         SERVICE_DATA_RETURNED,
         renderRequest,
-        "responseSizeBytes" to responseSizeBytes(response),
+        "responseSizeBytes" to responseSizeBytes(response, objectMapper),
       )
       response.body.also {
         log.info(
@@ -190,22 +190,6 @@ class RenderService(
         "serviceUrl" to renderRequest.serviceConfiguration.url,
       ),
     )
-  }
-
-  /**
-   * Uses the Content-Length header when present, otherwise (e.g. chunked responses) falls back to the size of the
-   * re-serialised body, which approximates the JSON returned by the service.
-   */
-  private fun responseSizeBytes(response: ResponseEntity<ServiceData>): String {
-    val contentLength = response.headers.contentLength
-    if (contentLength >= 0) return contentLength.toString()
-
-    return try {
-      response.body?.let { objectMapper.writeValueAsBytes(it).size.toString() } ?: "0"
-    } catch (e: Exception) {
-      log.warn("unable to determine service response size", e)
-      "unknown"
-    }
   }
 
   private suspend fun storeRenderedHtml(
