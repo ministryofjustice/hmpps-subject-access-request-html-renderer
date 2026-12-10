@@ -42,7 +42,7 @@ class ServiceResponseSizeTest {
   @Test
   fun `returns unknown when the body cannot be serialised`() {
     val failingMapper = mock<ObjectMapper>()
-    whenever(failingMapper.writeValueAsBytes(org.mockito.kotlin.any())).thenThrow(RuntimeException("boom"))
+    whenever(failingMapper.writeValue(org.mockito.kotlin.any<java.io.OutputStream>(), org.mockito.kotlin.any())).thenThrow(RuntimeException("boom"))
     val response = ResponseEntity(ServiceData(content = "abc"), HttpStatus.OK)
 
     assertThat(responseSizeBytes(response, failingMapper)).isEqualTo("unknown")
