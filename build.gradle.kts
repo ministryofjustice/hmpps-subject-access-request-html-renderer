@@ -35,6 +35,7 @@ dependencies {
   implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.0")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
   implementation("org.apache.tika:tika-core:3.2.3")
+  implementation("commons-io:commons-io:2.20.0")
 
   runtimeOnly("org.flywaydb:flyway-core")
   runtimeOnly("com.h2database:h2:2.5.252")

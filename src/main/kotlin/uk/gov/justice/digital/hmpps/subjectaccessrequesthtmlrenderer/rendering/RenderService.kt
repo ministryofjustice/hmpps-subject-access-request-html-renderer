@@ -1,5 +1,6 @@
 package uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.rendering
 
+import com.fasterxml.jackson.databind.ObjectMapper
 import com.microsoft.applicationinsights.TelemetryClient
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -40,6 +41,7 @@ class RenderService(
   private val telemetryClient: TelemetryClient,
   private val serviceCallFailureNotificationService: ServiceCallFailureNotificationService,
   private val renderWorkspaceService: RenderWorkspaceService,
+  private val objectMapper: ObjectMapper,
 ) {
 
   companion object {
@@ -147,7 +149,11 @@ class RenderService(
     renderRequest: RenderRequest,
   ): ServiceData = when (response.statusCode.value()) {
     HttpStatus.OK.value() -> {
-      telemetryClient.renderEvent(SERVICE_DATA_RETURNED, renderRequest)
+      telemetryClient.renderEvent(
+        SERVICE_DATA_RETURNED,
+        renderRequest,
+        "responseSizeBytes" to responseSizeBytes(response, objectMapper),
+      )
       response.body.also {
         log.info(
           "received response body, id: {}, service: {}",
