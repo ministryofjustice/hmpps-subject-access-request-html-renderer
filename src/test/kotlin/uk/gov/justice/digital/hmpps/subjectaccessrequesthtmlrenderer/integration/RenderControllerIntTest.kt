@@ -194,6 +194,11 @@ class RenderControllerIntTest(
         ExpectedTelemetryEvent(REQUEST_COMPLETE, eventProperties(renderRequest)),
       )
 
+      val serviceDataReturnedProperties = eventNameCaptor.allValues
+        .indexOf(SERVICE_DATA_RETURNED.name)
+        .let { eventPropertiesCaptor.allValues[it] }
+      assertThat(serviceDataReturnedProperties["responseSizeBytes"]).matches("[1-9]\\d*")
+
       sarDataSourceApi.verifyGetTemplateNeverCalled()
     }
 
