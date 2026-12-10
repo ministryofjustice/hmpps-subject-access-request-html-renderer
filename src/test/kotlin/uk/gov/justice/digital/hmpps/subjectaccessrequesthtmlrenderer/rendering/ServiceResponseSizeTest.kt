@@ -4,12 +4,14 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
+import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
 import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
 import uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.client.ServiceData
+import java.io.OutputStream
 
 class ServiceResponseSizeTest {
 
@@ -42,7 +44,7 @@ class ServiceResponseSizeTest {
   @Test
   fun `returns unknown when the body cannot be serialised`() {
     val failingMapper = mock<ObjectMapper>()
-    whenever(failingMapper.writeValue(org.mockito.kotlin.any<java.io.OutputStream>(), org.mockito.kotlin.any())).thenThrow(RuntimeException("boom"))
+    whenever(failingMapper.writeValue(any<OutputStream>(), any())).thenThrow(RuntimeException("boom"))
     val response = ResponseEntity(ServiceData(content = "abc"), HttpStatus.OK)
 
     assertThat(responseSizeBytes(response, failingMapper)).isEqualTo("unknown")
