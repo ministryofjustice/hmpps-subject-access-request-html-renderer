@@ -1,10 +1,11 @@
 package uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.rendering
 
 import com.fasterxml.jackson.databind.ObjectMapper
+import org.apache.commons.io.output.CountingOutputStream
+import org.apache.commons.io.output.NullOutputStream
 import org.slf4j.LoggerFactory
 import org.springframework.http.ResponseEntity
 import uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.client.ServiceData
-import java.io.OutputStream
 
 private val log = LoggerFactory.getLogger("ServiceResponseSize")
 
@@ -18,25 +19,12 @@ fun responseSizeBytes(response: ResponseEntity<ServiceData>, objectMapper: Objec
 
   return try {
     response.body?.let { body ->
-      val counter = CountingOutputStream()
+      val counter = CountingOutputStream(NullOutputStream.INSTANCE)
       objectMapper.writeValue(counter, body)
-      counter.count.toString()
+      counter.byteCount.toString()
     } ?: "0"
   } catch (e: Exception) {
     log.warn("unable to determine service response size", e)
     "unknown"
-  }
-}
-
-private class CountingOutputStream : OutputStream() {
-  var count = 0L
-    private set
-
-  override fun write(b: Int) {
-    count++
-  }
-
-  override fun write(b: ByteArray, off: Int, len: Int) {
-    count += len
   }
 }
