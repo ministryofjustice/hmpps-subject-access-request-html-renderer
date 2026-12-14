@@ -1,6 +1,6 @@
 plugins {
 
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.4"
   kotlin("plugin.spring") version "2.4.21"
 }
 
@@ -22,20 +22,20 @@ dependencies {
     implementation("org.webjars:swagger-ui:5.34.1")
   }
 
-  implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.0")
+  implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.1")
   implementation("org.springframework.boot:spring-boot-starter-mustache")
   implementation("org.springframework.boot:spring-boot-jackson2")
-  implementation("com.github.jknack:handlebars:4.5.8")
+  implementation("com.github.jknack:handlebars:4.6.1")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-  implementation("aws.sdk.kotlin:s3:1.9.44")
+  implementation("aws.sdk.kotlin:s3:1.9.57")
 
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
-  implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.68.0")
+  implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.69.0")
   implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.0")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
-  implementation("org.apache.tika:tika-core:3.2.3")
-  implementation("commons-io:commons-io:2.20.0")
+  implementation("org.apache.tika:tika-core:4.3.0")
+  implementation("commons-io:commons-io:2.22.0")
 
   runtimeOnly("org.flywaydb:flyway-core")
   runtimeOnly("com.h2database:h2:2.5.252")
