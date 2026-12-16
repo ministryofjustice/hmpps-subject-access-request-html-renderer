@@ -2,12 +2,12 @@ package uk.gov.justice.digital.hmpps.subjectaccessrequesthtmlrenderer.config
 
 import io.swagger.v3.oas.models.Components
 import io.swagger.v3.oas.models.OpenAPI
-import io.swagger.v3.oas.models.info.Contact
 import io.swagger.v3.oas.models.info.Info
+import io.swagger.v3.oas.models.info.License
 import io.swagger.v3.oas.models.security.SecurityRequirement
 import io.swagger.v3.oas.models.security.SecurityScheme
 import io.swagger.v3.oas.models.servers.Server
-import io.swagger.v3.oas.models.tags.Tag
+import org.springdoc.core.customizers.OpenApiCustomizer
 import org.springframework.boot.info.BuildProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
@@ -17,41 +17,50 @@ class OpenApiConfiguration(buildProperties: BuildProperties) {
   private val version: String = buildProperties.version!!
 
   @Bean
-  fun customOpenAPI(): OpenAPI = OpenAPI()
+  fun securityOpenApiCustomizer(): OpenApiCustomizer = OpenApiCustomizer { openApi ->
+    openApi.paths?.values?.forEach { pathItem ->
+      pathItem.readOperations().forEach { operation ->
+        if (operation.security.isNullOrEmpty()) {
+          operation.addSecurityItem(SecurityRequirement().addList(SECURITY_SCHEME_NAME, listOf("read")))
+        }
+      }
+    }
+  }
+
+  @Bean
+  fun customConfiguration(): OpenAPI = OpenAPI()
+    .components(
+      Components().addSecuritySchemes(
+        SECURITY_SCHEME_NAME,
+        SecurityScheme()
+          .type(SecurityScheme.Type.HTTP)
+          .scheme("bearer")
+          .bearerFormat("JWT")
+          .`in`(SecurityScheme.In.HEADER)
+          .name("Authorization")
+          .description("A HMPPS Auth access token with the `ROLE_SAR_*` role required by the endpoint."),
+      ),
+    )
+    .addSecurityItem(SecurityRequirement().addList(SECURITY_SCHEME_NAME, listOf("read")))
     .servers(
       listOf(
-        Server().url("https://subject-access-request-html-renderer-dev.hmpps.service.justice.gov.uk").description("Development"),
-        Server().url("https://subject-access-request-html-renderer-preprod.hmpps.service.justice.gov.uk").description("Pre-Production"),
-        Server().url("https://subject-access-request-html-renderer.hmpps.service.justice.gov.uk").description("Production"),
+        Server().url("https://subject-access-request-html-renderer-dev.hmpps.service.justice.gov.uk")
+          .description("Development"),
+        Server().url("https://subject-access-request-html-renderer-preprod.hmpps.service.justice.gov.uk")
+          .description("Pre-Production"),
+        Server().url("https://subject-access-request-html-renderer.hmpps.service.justice.gov.uk")
+          .description("Production"),
         Server().url("http://localhost:8080").description("Local"),
       ),
     )
-    .tags(
-      listOf(
-        // TODO: Remove the Popular and Examples tag and start adding your own tags to group your resources
-        Tag().name("Popular")
-          .description("The most popular endpoints. Look here first when deciding which endpoint to use."),
-        Tag().name("Examples").description("Endpoints for searching for a prisoner within a prison"),
-      ),
-    )
     .info(
-      Info().title("HMPPS Subject Access Request Html Renderer").version(version)
-        .contact(Contact().name("HMPPS Digital Studio").email("feedback@digital.justice.gov.uk")),
+      Info().title("HMPPS Subject Access Request API Documentation")
+        .version(version)
+        .description("A service for requesting and downloading Subject Access Request reports")
+        .license(License().name("MIT").url("https://opensource.org/licenses/MIT")),
     )
-    // TODO: Remove the default security schema and start adding your own schemas and roles to describe your
-    // service authorisation requirements
-    .components(
-      Components().addSecuritySchemes(
-        "subject-access-request-html-renderer-ui-role",
-        SecurityScheme().addBearerJwtRequirement("ROLE_TEMPLATE_KOTLIN__UI"),
-      ),
-    )
-    .addSecurityItem(SecurityRequirement().addList("subject-access-request-html-renderer-ui-role", listOf("read")))
-}
 
-private fun SecurityScheme.addBearerJwtRequirement(role: String): SecurityScheme = type(SecurityScheme.Type.HTTP)
-  .scheme("bearer")
-  .bearerFormat("JWT")
-  .`in`(SecurityScheme.In.HEADER)
-  .name("Authorization")
-  .description("A HMPPS Auth access token with the `$role` role.")
+  private companion object {
+    const val SECURITY_SCHEME_NAME = "SAR_ACCESS_ROLES"
+  }
+}
