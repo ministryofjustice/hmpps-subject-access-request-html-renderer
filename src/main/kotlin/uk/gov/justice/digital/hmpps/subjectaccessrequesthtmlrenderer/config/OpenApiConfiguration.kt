@@ -51,17 +51,16 @@ class OpenApiConfiguration(buildProperties: BuildProperties) {
         Server().url("https://subject-access-request-html-renderer.hmpps.service.justice.gov.uk")
           .description("Production"),
         Server().url("http://localhost:8080").description("Local"),
-      )
+      ),
     )
-        .info(
-          Info().title("HMPPS Subject Access Request API Documentation")
-            .version(version)
-            .description("A service for requesting and downloading Subject Access Request reports")
-            .license(License().name("MIT").url("https://opensource.org/licenses/MIT")),
-        )
+    .info(
+      Info().title("HMPPS Subject Access Request API Documentation")
+        .version(version)
+        .description("A service for requesting and downloading Subject Access Request reports")
+        .license(License().name("MIT").url("https://opensource.org/licenses/MIT")),
+    )
 
-        private companion
-      object {
-        const val SECURITY_SCHEME_NAME = "SAR_ACCESS_ROLES"
-      }
+  private companion object {
+    const val SECURITY_SCHEME_NAME = "SAR_ACCESS_ROLES"
+  }
 }
