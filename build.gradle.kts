@@ -1,7 +1,7 @@
 plugins {
 
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
-  kotlin("plugin.spring") version "2.4.21"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
+  kotlin("plugin.spring") version "2.5.0"
 }
 
 configurations {
@@ -23,18 +23,18 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-jackson2")
   implementation("com.github.jknack:handlebars:4.6.1")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-  implementation("aws.sdk.kotlin:s3:1.9.59")
+  implementation("aws.sdk.kotlin:s3:1.9.63")
 
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
-  implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.69.0")
-  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.2")
+  implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.69.1")
+  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.3")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
   implementation("org.apache.tika:tika-core:4.3.0")
   implementation("commons-io:commons-io:2.22.0")
 
   runtimeOnly("org.flywaydb:flyway-core")
-  runtimeOnly("com.h2database:h2:2.5.252")
+  runtimeOnly("com.h2database:h2:2.6.260")
   runtimeOnly("org.postgresql:postgresql:42.7.15")
   runtimeOnly("org.flywaydb:flyway-database-postgresql")
 
