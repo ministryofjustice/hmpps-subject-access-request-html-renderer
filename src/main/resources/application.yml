@@ -120,7 +120,7 @@ s3:
   bucket-name: ${HMPPS_S3_SUBJECT_ACCESS_REQUEST_BUCKET}
 
 G1-api:
-  url: ${G1_API_URL)
+  url: ${G1_API_URL}
 G2-api:
   url: ${G2_API_URL}
 G3-api:
@@ -140,5 +140,4 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
-    version: 5.34.1
     filter: true
