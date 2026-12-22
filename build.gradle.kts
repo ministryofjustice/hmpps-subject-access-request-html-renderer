@@ -1,6 +1,6 @@
 plugins {
 
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.4"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.5"
   kotlin("plugin.spring") version "2.4.21"
 }
 
@@ -23,12 +23,12 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-jackson2")
   implementation("com.github.jknack:handlebars:4.6.1")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-  implementation("aws.sdk.kotlin:s3:1.9.57")
+  implementation("aws.sdk.kotlin:s3:1.9.59")
 
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
   implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.69.0")
-  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.0")
+  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.2")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
   implementation("org.apache.tika:tika-core:4.3.0")
   implementation("commons-io:commons-io:2.22.0")
@@ -42,7 +42,7 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webclient-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
-  testImplementation("org.wiremock:wiremock-standalone:3.13.2")
+  testImplementation("org.wiremock:wiremock-standalone:3.13.3")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
   testImplementation("org.jsoup:jsoup:1.24.1")
 }
