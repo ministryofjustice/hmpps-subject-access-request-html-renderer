@@ -16,11 +16,7 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-starter-webclient")
   implementation("org.springframework.boot:spring-boot-starter-webflux")
   implementation("org.springframework.boot:spring-boot-starter-flyway")
-  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0")
-  // Temporarily pin swagger-ui for dompurify issues CVE-2026-11680(2-4)
-  constraints {
-    implementation("org.webjars:swagger-ui:5.34.1")
-  }
+  implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1")
 
   implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.1")
   implementation("org.springframework.boot:spring-boot-starter-mustache")
@@ -47,9 +43,6 @@ dependencies {
   testImplementation("org.springframework.boot:spring-boot-starter-webclient-test")
   testImplementation("org.springframework.boot:spring-boot-starter-webflux-test")
   testImplementation("org.wiremock:wiremock-standalone:3.13.3")
-  testImplementation("io.swagger.parser.v3:swagger-parser:2.1.49") {
-    exclude(group = "io.swagger.core.v3")
-  }
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test")
   testImplementation("org.jsoup:jsoup:1.24.1")
 }
