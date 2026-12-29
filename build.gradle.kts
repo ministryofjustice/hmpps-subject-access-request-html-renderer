@@ -1,6 +1,6 @@
 plugins {
 
-  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.6"
+  id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.7"
   kotlin("plugin.spring") version "2.5.0"
 }
 
@@ -23,12 +23,12 @@ dependencies {
   implementation("org.springframework.boot:spring-boot-jackson2")
   implementation("com.github.jknack:handlebars:4.6.1")
   implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-  implementation("aws.sdk.kotlin:s3:1.9.63")
+  implementation("aws.sdk.kotlin:s3:1.10.2")
 
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-reactor")
   implementation("io.opentelemetry:opentelemetry-extension-kotlin:1.69.1")
-  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.3")
+  implementation("uk.gov.justice.service.hmpps:hmpps-subject-access-request-lib:2.12.4")
   implementation("com.github.ben-manes.caffeine:caffeine:3.3.1")
   implementation("org.apache.tika:tika-core:4.3.0")
   implementation("commons-io:commons-io:2.22.0")
